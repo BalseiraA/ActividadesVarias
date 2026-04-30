@@ -22,8 +22,16 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
         binding.botonSend.setOnClickListener{
-            val intent = Intent(this, ActividadSecundaria::class.java)
+            val bundle = Bundle().apply {
+                putString("USER_NAME", binding.txtName.text.toString()) //para empaquetar la información que se deberá guardar
+                putInt("USER_AGE", 21)
+                putBoolean("IS_STUDENT", true)
+            }
+            val intent = Intent(this, ActividadSecundaria::class.java).apply { //para mover datos entre actividades
+                putExtras(bundle)
+            }
             startActivity(intent)
         }
     }

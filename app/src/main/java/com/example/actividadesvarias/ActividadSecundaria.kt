@@ -23,5 +23,12 @@ class ActividadSecundaria : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val bundle = intent.extras
+
+        binding.txtName.text = "Hola, soy ${bundle?.getString("USER_NAME")}!" //para desempaquetar información guardada en intent y mostrarla
+        binding.txtAge.text = "Tengo ${bundle?.getInt("USER_AGE")} años"
+        binding.txtStudent.text = "¿Soy estudiante? ${bundle?.getBoolean("IS_STUDENT")}"
+
     }
 }
