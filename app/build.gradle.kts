@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("kotlin-parcelize") //nos permite empaquetar y desempaquetar la info
 }
 
 android {

@@ -24,10 +24,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.botonSend.setOnClickListener{
+            val miHeroe = Heroe("Aimep3", 1, 100)
             val bundle = Bundle().apply {
                 putString("USER_NAME", binding.txtName.text.toString()) //para empaquetar la información que se deberá guardar
                 putInt("USER_AGE", 21)
                 putBoolean("IS_STUDENT", true)
+                putParcelable("USER_HEROE", miHeroe)
             }
             val intent = Intent(this, ActividadSecundaria::class.java).apply { //para mover datos entre actividades
                 putExtras(bundle)

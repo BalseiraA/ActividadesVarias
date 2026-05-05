@@ -26,9 +26,11 @@ class ActividadSecundaria : AppCompatActivity() {
 
         val bundle = intent.extras
 
-        binding.txtName.text = "Hola, soy ${bundle?.getString("USER_NAME")}!" //para desempaquetar información guardada en intent y mostrarla
-        binding.txtAge.text = "Tengo ${bundle?.getInt("USER_AGE")} años"
-        binding.txtStudent.text = "¿Soy estudiante? ${bundle?.getBoolean("IS_STUDENT")}"
+        val miHeroe = bundle?.getParcelable<Heroe>("USER_HEROE")
+
+        binding.txtName.text = "Hola, soy ${miHeroe?.nombre}!" //para desempaquetar información guardada en intent y mostrarla
+        binding.txtAge.text = "Soy nivel ${miHeroe?.nivel}"
+        binding.txtStudent.text = "Tengo ${miHeroe?.vida} de HP"
 
     }
 }
